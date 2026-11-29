@@ -87,7 +87,7 @@ const Payment = () => {
                     alignItems: 'center', 
                     justifyContent: 'center',
                     margin: '0 auto 24px',
-                    color: '#2563eb'
+                    color: 'var(--primary)'
                 }}>
                     <Zap size={32} />
                 </div>
@@ -132,7 +132,7 @@ const Payment = () => {
                     style={{
                         width: '100%',
                         padding: '16px',
-                        background: '#2563eb',
+                        background: 'var(--primary-gradient)',
                         color: 'white',
                         border: 'none',
                         borderRadius: '12px',
@@ -146,8 +146,8 @@ const Payment = () => {
                         transition: 'all 0.2s',
                         boxShadow: '0 4px 6px -1px rgba(37, 99, 235, 0.2)'
                     }}
-                    onMouseOver={(e) => e.currentTarget.style.background = '#1d4ed8'}
-                    onMouseOut={(e) => e.currentTarget.style.background = '#2563eb'}
+                    onMouseOver={(e) => e.currentTarget.style.background = 'var(--primary-gradient-hover)'}
+                    onMouseOut={(e) => e.currentTarget.style.background = 'var(--primary-gradient)'}
                 >
                     {loading ? 'Processing...' : (
                         <>

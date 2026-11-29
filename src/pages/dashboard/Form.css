@@ -90,13 +90,13 @@ textarea.field {
 }
 
 .submit {
-  background: var(--primary);
+  background: var(--primary-gradient);
   color: white;
   box-shadow: var(--shadow-sm);
 }
 
 .submit:hover {
-  background: var(--primary-hover);
+  background: var(--primary-gradient-hover);
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
 }

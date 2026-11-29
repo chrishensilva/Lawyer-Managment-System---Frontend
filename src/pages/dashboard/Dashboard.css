@@ -11,7 +11,6 @@
   flex-direction: column;
 }
 
-/* --- Top Navigation Bar --- */
 .top-nav {
   width: var(--sidebar-width);
   height: 4rem;
@@ -32,7 +31,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-width: 0; /* allow truncation */
+  min-width: 0;
 }
 
 .menu-toggle {
@@ -73,6 +72,7 @@
 .body-wrapper {
   display: flex;
   flex: 1;
+  min-height: calc(100vh - 4rem);
   overflow: hidden;
 }
 
@@ -277,8 +277,8 @@
     --sidebar-width: 240px;
   }
 
-  .menu-toggle {
-    display: block;
+  .nav-title {
+    font-size: 0.95rem;
   }
 
   .main-body {
@@ -296,8 +296,8 @@
     min-width: 0;
   }
 
-  .nav-title {
-    font-size: 0.95rem;
+  .menu-toggle {
+    display: block;
   }
 
   .card-row {

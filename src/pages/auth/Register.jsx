@@ -3,6 +3,8 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { useToast } from "../../contexts/ToastContext";
 import API_BASE_URL from "../../config";
+import { LockKeyhole, Mail, UserRound } from "lucide-react";
+import appIcon from "../../assets/icon2.png";
 import "./login.css";
 
 function Register() {
@@ -52,65 +54,94 @@ function Register() {
 
   return (
     <div className="login-page-wrapper">
-      <div className="login-container">
-        <form onSubmit={handleSubmit} className="register-form">
-          <h3>Create Account</h3>
-          <p className="form-subtitle">Join the Court Management System</p>
+      <main className="auth-card auth-card--register">
+        <aside className="auth-panel">
+          <div className="auth-monogram" aria-hidden="true">CM</div>
+          <div className="auth-panel-message">
+            <p className="auth-eyebrow">YOUR PRACTICE, IN CONTROL</p>
+            <h1>A clearer way to manage every case.</h1>
+            <p>Start organizing your clients, matters, and day-to-day work in one place.</p>
+          </div>
+        </aside>
 
-          <div className="input-group">
-            <label>Username</label>
-            <input
-              type="text"
-              placeholder="e.g. john_doe"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
-            />
+        <section className="auth-content">
+          <div className="auth-brand">
+            <img src={appIcon} alt="" />
+            <span>Case Management System</span>
           </div>
 
-          <div className="input-group">
-            <label>Email Address</label>
-            <input
-              type="email"
-              placeholder="name@company.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+          <div className="auth-form-content">
+            <h2 className="auth-title">Create Account</h2>
+            <p className="auth-description">Set up your account to get started.</p>
+
+            <form className="auth-form" onSubmit={handleSubmit}>
+              <label className="auth-input" htmlFor="register-username">
+                <UserRound size={18} aria-hidden="true" />
+                <span className="auth-sr-only">Username</span>
+                <input
+                  id="register-username"
+                  type="text"
+                  placeholder="Username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  autoComplete="username"
+                  required
+                />
+              </label>
+
+              <label className="auth-input" htmlFor="register-email">
+                <Mail size={18} aria-hidden="true" />
+                <span className="auth-sr-only">Email address</span>
+                <input
+                  id="register-email"
+                  type="email"
+                  placeholder="Email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                  required
+                />
+              </label>
+
+              <label className="auth-input" htmlFor="register-password">
+                <LockKeyhole size={18} aria-hidden="true" />
+                <span className="auth-sr-only">Password</span>
+                <input
+                  id="register-password"
+                  type="password"
+                  placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="new-password"
+                  required
+                />
+              </label>
+
+              <label className="auth-input" htmlFor="register-confirm-password">
+                <LockKeyhole size={18} aria-hidden="true" />
+                <span className="auth-sr-only">Confirm password</span>
+                <input
+                  id="register-confirm-password"
+                  type="password"
+                  placeholder="Confirm password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  autoComplete="new-password"
+                  required
+                />
+              </label>
+
+              <button type="submit" className="auth-submit" disabled={loading}>
+                {loading ? "Creating account..." : "Create Account"}
+              </button>
+            </form>
+
+            <p className="auth-footer">
+              Already have an account? <Link to="/login">Sign in</Link>
+            </p>
           </div>
-
-          <div className="input-row">
-            <div className="input-group">
-              <label>Password</label>
-              <input
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-            <div className="input-group">
-              <label>Confirm Password</label>
-              <input
-                type="password"
-                placeholder="••••••••"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-              />
-            </div>
-          </div>
-
-          <button type="submit" className="primary-btn" disabled={loading}>
-            {loading ? "Creating Account..." : "Register Now"}
-          </button>
-
-          <p className="auth-footer">
-            Already have an account? <Link to="/login">Login here</Link>
-          </p>
-        </form>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }

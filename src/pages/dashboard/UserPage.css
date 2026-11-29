@@ -6,7 +6,7 @@
 .btn-small {
   padding: 0.3rem 0.65rem;
   font-size: 0.78rem;
-  background: #3b82f6;
+  background: var(--primary-gradient);
   color: white;
   border: none;
   border-radius: var(--radius-sm);
@@ -20,7 +20,7 @@
 }
 
 .btn-small:hover {
-  background: #2563eb;
+  background: var(--primary-gradient-hover);
 }
 
 .btn-small.delete {

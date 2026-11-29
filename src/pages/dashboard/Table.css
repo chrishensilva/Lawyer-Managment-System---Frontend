@@ -104,7 +104,7 @@
 /* --- General Buttons --- */
 .btn1 {
   padding: 0.65rem 1.25rem;
-  background: var(--primary);
+  background: var(--primary-gradient);
   color: white;
   border: none;
   border-radius: var(--radius-md);
@@ -120,7 +120,7 @@
 }
 
 .btn1:hover {
-  background: var(--primary-hover);
+  background: var(--primary-gradient-hover);
   box-shadow: var(--shadow-md);
 }
 

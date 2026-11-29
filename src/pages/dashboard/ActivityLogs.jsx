@@ -61,7 +61,7 @@ function ActivityLogs() {
                         <tbody>
                             {loading ? <TableSkeleton columns={4} /> : logs.map((log) => (
                                 <tr key={log.id}>
-                                    <td style={{ fontWeight: 'bold', color: log.username === 'admin' ? '#007bff' : '#28a745', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                    <td style={{ fontWeight: 'bold', color: log.username === 'admin' ? 'var(--primary)' : '#28a745', display: 'flex', alignItems: 'center', gap: '10px' }}>
                                         <img
                                             src={log.avatar_url || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='15' fill='%23ccc'/%3E%3C/svg%3E"}
                                             alt="Avatar"

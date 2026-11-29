@@ -3,6 +3,8 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { useToast } from "../../contexts/ToastContext";
 import API_BASE_URL from "../../config";
+import { LockKeyhole, UserRound } from "lucide-react";
+import appIcon from "../../assets/icon2.png";
 import "./login.css";
 
 function Login() {
@@ -44,35 +46,66 @@ function Login() {
 
   return (
     <div className="login-page-wrapper">
-      <div className="login-container">
-        <form onSubmit={handleSubmit}>
-          <h3>Case Management System</h3>
-          <input
-            type="text"
-            placeholder="Enter username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
-          <br></br>
-          <input
-            type="password"
-            placeholder="Enter password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-          <br></br>
+      <main className="auth-card">
+        <aside className="auth-panel">
+          <div className="auth-monogram" aria-hidden="true">CM</div>
+          <div className="auth-panel-message">
+            <p className="auth-eyebrow">CASE MANAGEMENT, MADE SIMPLE</p>
+            <h1>Every case, organized. Every detail, in reach.</h1>
+            <p>Bring your cases, clients, and legal team together in one workspace.</p>
+          </div>
+        </aside>
 
-          <button disabled={loading}>
-            {loading ? "Logging in..." : "Login"}
-          </button>
+        <section className="auth-content">
+          <div className="auth-brand">
+            <img src={appIcon} alt="" />
+            <span>Case Management System</span>
+          </div>
 
-          <p className="auth-footer">
-            Don't have an account? <Link to="/register">Register now</Link>
-          </p>
-        </form>
-      </div>
+          <div className="auth-form-content">
+            <h2 className="auth-title">Sign In</h2>
+            <p className="auth-description">Sign in to continue to your workspace.</p>
+
+            <form className="auth-form" onSubmit={handleSubmit}>
+              <label className="auth-input" htmlFor="login-username">
+                <UserRound size={18} aria-hidden="true" />
+                <span className="auth-sr-only">Username</span>
+                <input
+                  id="login-username"
+                  type="text"
+                  placeholder="Username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  autoComplete="username"
+                  required
+                />
+              </label>
+
+              <label className="auth-input" htmlFor="login-password">
+                <LockKeyhole size={18} aria-hidden="true" />
+                <span className="auth-sr-only">Password</span>
+                <input
+                  id="login-password"
+                  type="password"
+                  placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+              </label>
+
+              <button className="auth-submit" type="submit" disabled={loading}>
+                {loading ? "Signing in..." : "Sign In"}
+              </button>
+            </form>
+
+            <p className="auth-footer">
+              Don&apos;t have an account? <Link to="/register">Create account</Link>
+            </p>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }

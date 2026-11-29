@@ -57,7 +57,7 @@
 }
 
 .sidebar-body h3.active {
-  background-color: var(--primary);
+  background: var(--primary-gradient);
   color: white;
   font-weight: 600;
   box-shadow: var(--shadow-md);

@@ -55,7 +55,7 @@ const PaymentSuccess = () => {
     if (verifying) {
         return (
             <div style={{ textAlign: 'center', margin: '100px auto', maxWidth: '400px' }}>
-                <div style={{ animation: 'spin 2s linear infinite', color: '#2563eb', marginBottom: '20px' }}>
+                <div style={{ animation: 'spin 2s linear infinite', color: 'var(--primary)', marginBottom: '20px' }}>
                    {/* Minimal Spinner */}
                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" strokeOpacity="0.2"/>

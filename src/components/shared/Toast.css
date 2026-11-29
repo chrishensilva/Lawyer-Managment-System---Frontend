@@ -198,11 +198,11 @@
 }
 
 .confirm-btn-confirm.primary {
-    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    background: var(--primary-gradient);
 }
 
 .confirm-btn-confirm.primary:hover {
-    background: linear-gradient(135deg, #2563eb, #1e40af);
+    background: var(--primary-gradient-hover);
     transform: translateY(-1px);
 }
 

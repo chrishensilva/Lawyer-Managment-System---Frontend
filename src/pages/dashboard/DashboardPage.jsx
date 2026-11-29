@@ -64,6 +64,8 @@ function DashboardPage() {
 
   return (
     <>
+      <h2 className="page-heading">Dashboard</h2>
+
       <div className="card-row">
         <div className="dash-card blue">
           <h3>{counts.totalClients}</h3>

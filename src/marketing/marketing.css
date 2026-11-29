@@ -1,23 +1,23 @@
 /* ==========================================================================
    COURTPILOT — REBUILT MARKETING DESIGN SYSTEM
-   Matches modern SaaS aesthetic: Dark Glowing Purple Hero into Pure White
+   Matches modern SaaS aesthetic: Dark Glowing Blue Hero into Pure White
    ========================================================================== */
 
 :root {
   --cp-font: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
   
   /* Primary Colors */
-  --cp-bg-dark: #080511;
-  --cp-bg-dark-subtle: #0d091e;
+  --cp-bg-dark: #0b1220;
+  --cp-bg-dark-subtle: #0f172a;
   --cp-bg-white: #ffffff;
   --cp-bg-light-gray: #f8fafc;
   
-  /* Accent Purples */
-  --cp-purple-500: #8b5cf6;
-  --cp-purple-600: #7c3aed;
-  --cp-purple-700: #6d28d9;
-  --cp-fuchsia-400: #e879f9;
-  --cp-fuchsia-500: #d946ef;
+  /* Accent Blues */
+  --cp-purple-500: #3b82f6;
+  --cp-purple-600: #0a62ee;
+  --cp-purple-700: #084fc2;
+  --cp-fuchsia-400: #60a5fa;
+  --cp-fuchsia-500: #3b82f6;
   
   /* Text Colors */
   --cp-text-white: #ffffff;
@@ -30,7 +30,7 @@
   --cp-border-subtle: rgba(255, 255, 255, 0.12);
   --cp-border-light: #e2e8f0;
   --cp-shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
-  --cp-shadow-glow: 0 0 50px rgba(139, 92, 246, 0.35);
+  --cp-shadow-glow: 0 0 50px rgba(10, 98, 238, 0.35);
 }
 
 /* Reset for Marketing App */
@@ -82,7 +82,7 @@
 
 .cp-btn-white {
   background-color: #ffffff;
-  color: #080511 !important;
+  color: var(--cp-bg-dark) !important;
   padding: 0.65rem 1.4rem;
   box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
 }
@@ -107,16 +107,17 @@
 }
 
 .cp-btn-gradient {
-  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+  background: var(--primary-gradient);
   color: #ffffff !important;
   padding: 0.85rem 1.8rem;
-  box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.5);
+  box-shadow: 0 10px 25px -5px rgba(10, 98, 238, 0.3);
   border-radius: 9999px;
 }
 
 .cp-btn-gradient:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -5px rgba(124, 58, 237, 0.7);
+  background: var(--primary-gradient-hover);
+  box-shadow: 0 14px 30px -5px rgba(10, 98, 238, 0.4);
 }
 
 .cp-btn-outline-dark {
@@ -146,7 +147,7 @@
 }
 
 .cp-purple-gradient-text {
-  background: linear-gradient(135deg, #d8b4fe 0%, #c084fc 40%, #f472b6 100%);
+  background: var(--primary-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -187,7 +188,7 @@
   left: 0;
   right: 0;
   z-index: 100;
-  background-color: rgba(8, 5, 17, 0.8);
+  background-color: rgba(11, 18, 32, 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -195,7 +196,7 @@
 }
 
 .cp-navbar-scrolled {
-  background-color: rgba(8, 5, 17, 0.95);
+  background-color: rgba(11, 18, 32, 0.95);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -218,12 +219,12 @@
   position: relative;
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+  background: var(--primary-gradient);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+  box-shadow: 0 0 20px rgba(10, 98, 238, 0.35);
 }
 
 .cp-logo-letter {
@@ -281,7 +282,7 @@
   top: 100%;
   left: 50%;
   transform: translateX(-50%) translateY(10px);
-  background-color: #0d091e;
+  background-color: var(--cp-bg-dark-subtle);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   padding: 0.75rem;
@@ -375,9 +376,9 @@
   color: var(--cp-text-white);
   /* Seamless transition down into pure white */
   background-image: 
-    radial-gradient(ellipse 90% 70% at 75% 55%, rgba(139, 92, 246, 0.65) 0%, rgba(124, 58, 237, 0.35) 45%, transparent 75%),
-    radial-gradient(ellipse 80% 60% at 30% 75%, rgba(168, 85, 247, 0.55) 0%, rgba(147, 51, 234, 0.2) 50%, transparent 80%),
-    linear-gradient(to bottom, #080511 0%, #0a0618 65%, rgba(139, 92, 246, 0.45) 88%, #ffffff 100%);
+    radial-gradient(ellipse 90% 70% at 75% 55%, rgba(59, 130, 246, 0.65) 0%, rgba(10, 98, 238, 0.35) 45%, transparent 75%),
+    radial-gradient(ellipse 80% 60% at 30% 75%, rgba(59, 130, 246, 0.45) 0%, rgba(37, 99, 235, 0.2) 50%, transparent 80%),
+    linear-gradient(to bottom, var(--cp-bg-dark) 0%, #111827 65%, rgba(59, 130, 246, 0.35) 88%, #ffffff 100%);
 }
 
 .cp-hero-glow-bg {
@@ -386,7 +387,7 @@
   right: 5%;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, rgba(124, 58, 237, 0.15) 50%, transparent 70%);
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, rgba(10, 98, 238, 0.15) 50%, transparent 70%);
   filter: blur(80px);
   pointer-events: none;
   z-index: 1;
@@ -520,7 +521,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 2.5px solid #080511;
+  border: 2.5px solid var(--cp-bg-dark);
   object-fit: cover;
   margin-left: -12px;
 }
@@ -589,7 +590,7 @@
 
 .cp-floating-card:hover {
   transform: translateY(-8px) scale(1.05);
-  box-shadow: 0 24px 45px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 24px 45px rgba(10, 98, 238, 0.35);
   border-color: rgba(255, 255, 255, 0.45);
 }
 
@@ -798,7 +799,7 @@
 }
 
 .cp-tool-card-lilac {
-  background: linear-gradient(145deg, #ddd6fe 0%, #c4b5fd 50%, #a78bfa 100%);
+  background: linear-gradient(145deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%);
 }
 
 .cp-tool-card-peach {
@@ -806,7 +807,7 @@
 }
 
 .cp-tool-card-periwinkle {
-  background: linear-gradient(145deg, #c7d2fe 0%, #a5b4fc 50%, #818cf8 100%);
+  background: linear-gradient(145deg, #bfdbfe 0%, #93c5fd 50%, #60a5fa 100%);
 }
 
 .cp-tool-img-container {
@@ -927,7 +928,7 @@
 
 .cp-step-highlighted {
   border-color: var(--cp-purple-500);
-  background: linear-gradient(to bottom, #ffffff, #faf5ff);
+  background: linear-gradient(to bottom, #ffffff, #eff6ff);
 }
 
 .cp-step-badge {
@@ -947,7 +948,7 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #f3e8ff;
+  background: #dbeafe;
   color: var(--cp-purple-600);
   display: flex;
   align-items: center;
@@ -1034,7 +1035,7 @@
 }
 
 .cp-switch-track.active {
-  background-color: var(--cp-purple-600);
+  background: var(--primary-gradient);
 }
 
 .cp-switch-thumb {
@@ -1080,7 +1081,7 @@
 
 .cp-price-card-popular {
   border-color: var(--cp-purple-600);
-  box-shadow: 0 25px 60px -15px rgba(124, 58, 237, 0.2);
+  box-shadow: 0 25px 60px -15px rgba(10, 98, 238, 0.2);
   transform: scale(1.03);
 }
 
@@ -1089,7 +1090,7 @@
   top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+  background: var(--primary-gradient);
   color: #ffffff;
   padding: 4px 16px;
   border-radius: 9999px;
@@ -1098,7 +1099,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 4px 12px rgba(10, 98, 238, 0.35);
 }
 
 .cp-tier-name {
@@ -1277,7 +1278,7 @@
 
 .cp-faq-card.open {
   border-color: var(--cp-purple-500);
-  background-color: #faf5ff;
+  background-color: #eff6ff;
 }
 
 .cp-faq-header {
@@ -1302,7 +1303,7 @@
 .cp-faq-body {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(124, 58, 237, 0.15);
+  border-top: 1px solid rgba(10, 98, 238, 0.15);
 }
 
 .cp-faq-body p {
@@ -1323,14 +1324,14 @@
 
 .cp-final-cta-box {
   position: relative;
-  background-color: #080511;
-  background-image: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.5) 0%, rgba(124, 58, 237, 0.25) 45%, #080511 80%);
+  background-color: var(--cp-bg-dark);
+  background-image: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.5) 0%, rgba(10, 98, 238, 0.25) 45%, var(--cp-bg-dark) 80%);
   border-radius: 36px;
   padding: 5rem 3rem;
   text-align: center;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 30px 70px -15px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 30px 70px -15px rgba(10, 98, 238, 0.35);
   color: #ffffff;
 }
 
@@ -1382,7 +1383,7 @@
    ========================================================================== */
 
 .cp-footer {
-  background-color: #080511;
+  background-color: var(--cp-bg-dark);
   color: #ffffff;
   padding: 80px 0 40px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -1507,7 +1508,7 @@
 }
 
 .cp-mock-player {
-  background: #080511;
+  background: var(--cp-bg-dark);
   color: #ffffff;
 }
 
@@ -1547,18 +1548,18 @@
   flex-direction: column;
   align-items: center;
   gap: 1.25rem;
-  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
 }
 
 .cp-demo-play-btn {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+  background: var(--primary-gradient);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 35px rgba(124, 58, 237, 0.6);
+  box-shadow: 0 0 35px rgba(10, 98, 238, 0.45);
   cursor: pointer;
   transition: transform 0.2s ease;
 }
@@ -1613,7 +1614,7 @@
     display: block;
   }
   .cp-mobile-drawer {
-    background-color: #080511;
+    background-color: var(--cp-bg-dark);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding: 1.5rem 2rem;
     display: flex;

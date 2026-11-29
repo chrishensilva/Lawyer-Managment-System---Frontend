@@ -20,7 +20,7 @@
 .dot {
     height: 6px;
     width: 6px;
-    background-color: #3b82f6;
+    background: var(--primary-gradient);
     border-radius: 50%;
     display: inline-block;
 }
@@ -50,11 +50,11 @@
 }
 
 .upcoming-list li strong {
-    color: #2563eb;
+    color: var(--primary);
 }
 
 .react-calendar__tile--active {
-    background: #3b82f6 !important;
+    background: var(--primary-gradient) !important;
     color: white !important;
     border-radius: 6px;
 }

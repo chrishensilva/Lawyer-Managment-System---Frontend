@@ -10,8 +10,9 @@
 .marketing-app {
   --color-primary: #0a0a0a;
   --color-secondary: #171717;
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
+  --color-accent: var(--primary);
+  --color-accent-hover: var(--primary-hover);
+  --color-accent-gradient: var(--primary-gradient);
   --color-white: #ffffff;
   --color-gray-50: #fafafa;
   --color-gray-100: #f4f4f5;
@@ -113,13 +114,13 @@
 }
 
 .marketing-app .btn-primary {
-  background-color: var(--color-accent);
+  background: var(--color-accent-gradient);
   color: var(--color-white);
   box-shadow: var(--shadow-sm);
 }
 
 .marketing-app .btn-primary:hover {
-  background-color: var(--color-accent-hover);
+  background: var(--primary-gradient-hover);
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
   color: var(--color-white);
