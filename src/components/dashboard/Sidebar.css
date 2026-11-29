@@ -3,8 +3,8 @@
    ======================================== */
 
 .sidebar-body {
-  width: 260px;
-  min-width: 260px;
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
   height: calc(100vh - 4rem);
   padding: 1.5rem 1rem;
   background-color: var(--bg-surface);
@@ -133,8 +133,8 @@
     transform: translateX(-100%);
     box-shadow: var(--shadow-xl);
     z-index: 40;
-    width: 240px;
-    min-width: 240px;
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
   }
 
   .sidebar-body.open {
@@ -152,7 +152,7 @@
 
 @media (max-width: 380px) {
   .sidebar-body {
-    width: 100%;
+    width: var(--sidebar-width);
     min-width: unset;
   }
 

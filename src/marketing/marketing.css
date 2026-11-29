@@ -4,7 +4,7 @@
    ========================================================================== */
 
 :root {
-  --cp-font: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --cp-font: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
   
   /* Primary Colors */
   --cp-bg-dark: #080511;

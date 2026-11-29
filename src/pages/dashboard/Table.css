@@ -24,7 +24,7 @@
 }
 
 .styled-table th {
-  background: #0a62ee;
+  background: var(--primary);
   color: white;
   text-align: left;
   font-weight: 600;

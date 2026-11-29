@@ -76,7 +76,7 @@
   line-height: 1.1;
   color: var(--color-white);
   margin-bottom: 1.5rem;
-  font-family: 'Playfair Display', serif; /* Overrides Inter if imported */
+  font-family: var(--font-heading);
 }
 
 .hero-subtitle {
