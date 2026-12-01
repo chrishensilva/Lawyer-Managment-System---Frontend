@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, useCallback, useRef } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, useRef } from "react";
 import "../components/shared/Toast.css";
+import { useAuth } from "./AuthContext";
 
 const ToastContext = createContext();
 
@@ -18,13 +19,57 @@ const TITLES = {
 };
 
 export function ToastProvider({ children }) {
+    const { user } = useAuth();
+    const notificationStorageKey = `dashboard-notifications:${user?.userId || user?.username || "account"}`;
+
+    return (
+        <ToastProviderContent key={notificationStorageKey} notificationStorageKey={notificationStorageKey}>
+            {children}
+        </ToastProviderContent>
+    );
+}
+
+function ToastProviderContent({ children, notificationStorageKey }) {
     const [toasts, setToasts] = useState([]);
+    const [notifications, setNotifications] = useState(() => {
+        try {
+            const stored = localStorage.getItem(notificationStorageKey);
+            const parsed = stored ? JSON.parse(stored) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+            console.error("Failed to load dashboard notifications:", error);
+            return [];
+        }
+    });
     const [confirmState, setConfirmState] = useState(null);
     const resolveRef = useRef(null);
+    const dashboardActiveRef = useRef(false);
 
-    // Show a toast notification
+    useEffect(() => {
+        try {
+            localStorage.setItem(notificationStorageKey, JSON.stringify(notifications));
+        } catch (error) {
+            console.error("Failed to save dashboard notifications:", error);
+        }
+    }, [notificationStorageKey, notifications]);
+
     const toast = useCallback((message, type = "info", duration = 4000) => {
         const id = Date.now() + Math.random();
+        if (dashboardActiveRef.current) {
+            setNotifications((prev) => [
+                {
+                    id,
+                    title: TITLES[type] || TITLES.info,
+                    message,
+                    type,
+                    createdAt: new Date().toISOString(),
+                    read: false,
+                },
+                ...prev,
+            ]);
+            return;
+        }
+
         setToasts((prev) => [...prev, { id, message, type, duration, exiting: false }]);
 
         setTimeout(() => {
@@ -35,6 +80,20 @@ export function ToastProvider({ children }) {
                 setToasts((prev) => prev.filter((t) => t.id !== id));
             }, 300);
         }, duration);
+    }, []);
+
+    const setDashboardActive = useCallback((active) => {
+        dashboardActiveRef.current = active;
+    }, []);
+
+    const markNotificationsRead = useCallback(() => {
+        setNotifications((prev) => prev.map((notification) => (
+            notification.read ? notification : { ...notification, read: true }
+        )));
+    }, []);
+
+    const clearNotifications = useCallback(() => {
+        setNotifications([]);
     }, []);
 
     // Remove a toast manually
@@ -64,7 +123,16 @@ export function ToastProvider({ children }) {
     };
 
     return (
-        <ToastContext.Provider value={{ toast, confirm }}>
+        <ToastContext.Provider
+            value={{
+                toast,
+                confirm,
+                notifications,
+                markNotificationsRead,
+                clearNotifications,
+                setDashboardActive,
+            }}
+        >
             {children}
 
             {/* Toast Container */}
@@ -120,6 +188,7 @@ export function ToastProvider({ children }) {
     );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useToast() {
     return useContext(ToastContext);
 }

@@ -78,7 +78,10 @@
 }
 
 .card-title .icon {
-  font-size: 1.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--primary);
+  flex-shrink: 0;
 }
 
 /* --- Profile Section --- */

@@ -3,6 +3,7 @@ import './Account.css';
 import { useAuth } from "../../contexts/AuthContext.jsx";
 import { useToast } from '../../contexts/ToastContext.jsx';
 import API_BASE_URL from "../../config";
+import { CreditCard, Mail, Settings, ShieldCheck, UserRound } from "lucide-react";
 
 const Account = () => {
     const { user } = useAuth();
@@ -329,7 +330,7 @@ const Account = () => {
                 {/* Profile Card */}
                 <div className="account-card card-1">
                     <div className="card-title">
-                        <span className="icon">👤</span> Personal Profile
+                        <UserRound className="icon" aria-hidden="true" /> Personal Profile
                     </div>
                     <div className="profile-main">
                         <div className="avatar-wrapper" onClick={() => document.getElementById('avatar-input').click()} style={{ cursor: 'pointer' }}>
@@ -377,7 +378,7 @@ const Account = () => {
                 {/* Security Card */}
                 <div className="account-card card-2">
                     <div className="card-title">
-                        <span className="icon">🛡️</span> Security Hub
+                        <ShieldCheck className="icon" aria-hidden="true" /> Security Hub
                     </div>
                     <form onSubmit={handlePasswordChange}>
                         <div className="form-group">
@@ -459,7 +460,7 @@ const Account = () => {
                 {/* SMTP Card */}
                 <div className="account-card card-3">
                     <div className="card-title">
-                        <span className="icon">📧</span> Automated Email
+                        <Mail className="icon" aria-hidden="true" /> Automated Email
                     </div>
                     <div className="smtp-guide">
                         <strong>Setup Guide:</strong> Use a Gmail account to send notifications automatically. <br />
@@ -497,7 +498,7 @@ const Account = () => {
                 {user?.role === 'admin' && (
                     <div className="account-card card-4">
                         <div className="card-title">
-                            <span className="icon">💳</span> Subscription & Billing
+                            <CreditCard className="icon" aria-hidden="true" /> Subscription & Billing
                         </div>
                         <div style={{ padding: '0.5rem 0' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
@@ -517,7 +518,7 @@ const Account = () => {
                 {/* Preferences Card */}
                 <div className="account-card card-5">
                     <div className="card-title">
-                        <span className="icon">⚙️</span> Preferences & Access
+                        <Settings className="icon" aria-hidden="true" /> Preferences & Access
                     </div>
 
                     {user?.role === 'editor' && (
